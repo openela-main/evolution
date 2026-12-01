@@ -43,7 +43,7 @@
 
 Name: evolution
 Version: 3.40.4
-Release: 12%{?dist}
+Release: 13%{?dist}
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
 URL: https://wiki.gnome.org/Apps/Evolution
@@ -61,6 +61,7 @@ Patch06: evolution-3.40.4-frame-flattenning.patch
 Patch07: evolution-3.40.4-new-button.patch
 Patch08: webkitgtk-2.46.1-middle-click-paste.patch
 Patch09: webkitgtk-2.49.4-fix-JavaScript-code.patch
+Patch10: webkitgtk-2.54.0-cors-allow-list.patch
 
 # Approximate version number
 Provides: bundled(libgnomecanvas) = 2.30.0
@@ -577,6 +578,9 @@ grep -v "%{_datadir}/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Mon Oct 12 2026 Milan Crha <mcrha@redhat.com> - 3.40.4-13
+- Resolves: RHEL-280193 (WebKitGTK 2.54: Set CORS allow list on the WebKitWebView for known URI-s)
+
 * Mon Sep 01 2025 Milan Crha <mcrha@redhat.com> - 3.40.4-12
 - Resolves: RHEL-111953 (WebKitGTK 2.49.4: JavaScript evaluation result serialization changes)
 
